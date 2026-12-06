@@ -5,11 +5,18 @@ type StatusBadgeProps = {
   status: 'pending' | 'taken';
 };
 
-// STUB: será implementado pela Maria na Rodada R1
 export default function StatusBadge({ status }: StatusBadgeProps) {
+  const isTaken = status === 'taken';
+
   return (
-    <View style={styles.container}>
-      <Text style={styles.text}>{`TODO StatusBadge ${status}`}</Text>
+    <View
+      accessible
+      accessibilityLabel={isTaken ? 'Situação: Tomado' : 'Situação: Pendente'}
+      style={[styles.container, isTaken ? styles.takenContainer : styles.pendingContainer]}
+    >
+      <Text style={[styles.text, isTaken ? styles.takenText : styles.pendingText]}>
+        {isTaken ? 'Tomado' : 'Pendente'}
+      </Text>
     </View>
   );
 }
@@ -17,16 +24,24 @@ export default function StatusBadge({ status }: StatusBadgeProps) {
 const styles = StyleSheet.create({
   container: {
     alignSelf: 'flex-start',
-    backgroundColor: colors.badgeNeutralBg,
-    borderWidth: 1,
-    borderColor: colors.border,
     borderRadius: radius.badge,
-    paddingHorizontal: spacing.sm,
+    paddingHorizontal: 7,
     paddingVertical: spacing.xs,
+  },
+  pendingContainer: {
+    backgroundColor: colors.badgeNeutralBg,
+  },
+  takenContainer: {
+    backgroundColor: colors.greenBadgeBg,
   },
   text: {
     fontFamily: typography.medium,
-    fontSize: 11,
+    fontSize: 10,
+  },
+  pendingText: {
     color: colors.textSecondary,
+  },
+  takenText: {
+    color: colors.greenBadgeText,
   },
 });
