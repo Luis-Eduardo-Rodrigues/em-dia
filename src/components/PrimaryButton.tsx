@@ -1,4 +1,12 @@
-import { Pressable, StyleSheet, Text, type StyleProp, type ViewStyle } from 'react-native';
+import {
+  Pressable,
+  StyleSheet,
+  Text,
+  type StyleProp,
+  type TextStyle,
+  type ViewStyle,
+} from 'react-native';
+import AppIcon from './AppIcon';
 import { colors, radius, spacing, typography } from '../theme';
 
 type PrimaryButtonProps = {
@@ -12,7 +20,70 @@ type PrimaryButtonProps = {
   disabled?: boolean;
 };
 
-// STUB: será implementado pela Maria na Rodada R1
+type ButtonVariant = NonNullable<PrimaryButtonProps['variant']>;
+
+const styles = StyleSheet.create({
+  container: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: spacing.sm,
+    paddingHorizontal: spacing.lg,
+    borderRadius: radius.button,
+  },
+  medium: {
+    minHeight: 44,
+  },
+  small: {
+    minHeight: 40,
+  },
+  blue: {
+    backgroundColor: colors.blue,
+  },
+  green: {
+    backgroundColor: colors.green,
+  },
+  softBlue: {
+    backgroundColor: colors.blueLight,
+  },
+  softGreen: {
+    backgroundColor: colors.greenLight,
+  },
+  label: {
+    fontFamily: typography.semibold,
+    fontSize: 14,
+    lineHeight: 20,
+  },
+  blueLabel: {
+    color: colors.white,
+  },
+  greenLabel: {
+    color: colors.white,
+  },
+  softBlueLabel: {
+    color: colors.blue,
+  },
+  softGreenLabel: {
+    color: colors.green,
+  },
+  pressed: {
+    opacity: 0.85,
+  },
+  disabled: {
+    opacity: 0.5,
+  },
+});
+
+const variantStyles: Record<
+  ButtonVariant,
+  { container: ViewStyle; label: TextStyle; iconColor: string }
+> = {
+  blue: { container: styles.blue, label: styles.blueLabel, iconColor: colors.white },
+  green: { container: styles.green, label: styles.greenLabel, iconColor: colors.white },
+  softBlue: { container: styles.softBlue, label: styles.softBlueLabel, iconColor: colors.blue },
+  softGreen: { container: styles.softGreen, label: styles.softGreenLabel, iconColor: colors.green },
+};
+
 export default function PrimaryButton({
   label,
   onPress,
@@ -23,6 +94,8 @@ export default function PrimaryButton({
   accessibilityLabel,
   disabled = false,
 }: PrimaryButtonProps) {
+  const selectedVariant = variantStyles[variant];
+
   return (
     <Pressable
       onPress={disabled ? undefined : onPress}
@@ -30,30 +103,17 @@ export default function PrimaryButton({
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel ?? label}
       accessibilityState={{ disabled }}
-      style={[styles.container, style]}
+      style={({ pressed }) => [
+        styles.container,
+        size === 'sm' ? styles.small : styles.medium,
+        selectedVariant.container,
+        style,
+        pressed && styles.pressed,
+        disabled && styles.disabled,
+      ]}
     >
-      <Text style={styles.text}>
-        {`TODO PrimaryButton (${variant}/${size}${icon ? `/${icon}` : ''}): ${label}`}
-      </Text>
+      {icon ? <AppIcon name={icon} size={20} color={selectedVariant.iconColor} /> : null}
+      <Text style={[styles.label, selectedVariant.label]}>{label}</Text>
     </Pressable>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    backgroundColor: colors.badgeNeutralBg,
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: radius.button,
-    paddingHorizontal: spacing.lg,
-    paddingVertical: spacing.md,
-    minHeight: 44,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  text: {
-    fontFamily: typography.medium,
-    fontSize: 13,
-    color: colors.textSecondary,
-  },
-});
