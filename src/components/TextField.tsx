@@ -1,5 +1,11 @@
-import { StyleSheet, Text, View, type KeyboardTypeOptions } from 'react-native';
-import { colors, radius, spacing, typography } from '../theme';
+import {
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+  type KeyboardTypeOptions,
+} from 'react-native';
+import { colors, typography } from '../theme';
 
 type TextFieldProps = {
   label: string;
@@ -11,33 +17,61 @@ type TextFieldProps = {
   error?: string;
 };
 
-// STUB: será implementado pelo Edmar na Rodada R1
 export default function TextField({
   label,
   value,
+  onChangeText,
   placeholder,
+  keyboardType,
+  maxLength,
   error,
 }: TextFieldProps) {
   return (
     <View style={styles.container}>
-      <Text style={styles.text}>
-        {`TODO TextField ${label}: ${value || placeholder || ''}${error ? ` (${error})` : ''}`}
-      </Text>
+      <Text style={styles.label}>{label}</Text>
+
+      <TextInput
+        style={[styles.input, error ? styles.inputError : null]}
+        value={value}
+        onChangeText={onChangeText}
+        placeholder={placeholder}
+        placeholderTextColor={colors.textSecondary}
+        keyboardType={keyboardType}
+        maxLength={maxLength}
+        accessibilityLabel={label}
+      />
+
+      {error ? <Text style={styles.error}>{error}</Text> : null}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: colors.badgeNeutralBg,
+    gap: 6,
+  },
+  label: {
+    fontFamily: typography.medium,
+    fontSize: 12,
+    color: colors.textSecondary,
+  },
+  input: {
+    backgroundColor: colors.surface,
     borderWidth: 1,
     borderColor: colors.border,
-    borderRadius: radius.button,
-    padding: spacing.md,
-  },
-  text: {
+    borderRadius: 12,
+    paddingHorizontal: 14,
+    minHeight: 44,
     fontFamily: typography.regular,
-    fontSize: 13,
-    color: colors.textSecondary,
+    fontSize: 14,
+    color: colors.textPrimary,
+  },
+  inputError: {
+    borderColor: '#C23B3B',
+  },
+  error: {
+    fontFamily: typography.regular,
+    fontSize: 12,
+    color: '#C23B3B',
   },
 });
