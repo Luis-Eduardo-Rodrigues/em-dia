@@ -6,6 +6,7 @@ import {
 } from '@expo-google-fonts/inter';
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
+import { AppProvider } from '../state/AppProvider';
 import { colors } from '../theme';
 
 export default function RootLayout() {
@@ -22,21 +23,23 @@ export default function RootLayout() {
   }
 
   return (
-    <Stack
-      screenOptions={{
-        headerShown: false,
-        contentStyle: { backgroundColor: colors.background },
-      }}
-    >
-      <Stack.Screen name="(tabs)" />
-      <Stack.Screen
-        name="novo-remedio"
-        options={{
-          presentation: 'modal',
-          headerShown: true,
-          title: 'Novo remédio',
+    <AppProvider>
+      <Stack
+        screenOptions={{
+          headerShown: false,
+          contentStyle: { backgroundColor: colors.background },
         }}
-      />
-    </Stack>
+      >
+        <Stack.Screen name="(tabs)" />
+        <Stack.Screen
+          name="novo-remedio"
+          options={{
+            presentation: 'modal',
+            headerShown: true,
+            title: 'Novo remédio',
+          }}
+        />
+      </Stack>
+    </AppProvider>
   );
 }

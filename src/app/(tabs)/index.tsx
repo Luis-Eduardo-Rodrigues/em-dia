@@ -1,43 +1,45 @@
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import EmptyState from '../../components/EmptyState';
 import HomeHeader from '../../components/HomeHeader';
 import InfoNote from '../../components/InfoNote';
 import MedicineItem from '../../components/MedicineItem';
 import WaterCard from '../../components/WaterCard';
+import { USER_NAME } from '../../data/seed';
+import { useApp } from '../../state/AppProvider';
 import { colors, spacing, typography } from '../../theme';
-import type { Medicine } from '../../types';
-
-// Dados fixos da Rodada R0 (serão substituídos pelo AppProvider na R2)
-const FIXED_NEXT_MEDICINE: Medicine = {
-  id: 'm2',
-  name: 'Losartana',
-  dose: '50 mg',
-  quantity: '1 comprimido',
-  time: '14:00',
-  taken: false,
-};
+import { formatDateShort } from '../../utils/format';
 
 export default function HomeScreen() {
+  const { totalMl, goalMl, nextMedicine, addWater, markTaken } = useApp();
+
   return (
     <SafeAreaView edges={['top']} style={styles.safeArea}>
       <ScrollView
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
       >
-        <HomeHeader name="Marina" dateLabel="Ter, 18 nov" />
+        <HomeHeader name={USER_NAME} dateLabel={formatDateShort(new Date())} />
 
-        <WaterCard
-          totalMl={1200}
-          goalMl={2000}
-          onAdd={() => console.log('Registrar água (+200 ml)')}
-        />
-
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Próximo remédio</Text>
-          <MedicineItem
-            medicine={FIXED_NEXT_MEDICINE}
-            onMarkTaken={(id) => console.log('Marcar remédio como tomado:', id)}
+        <View style={styles.paddedBlock}>
+          <WaterCard
+            totalMl={totalMl}
+            goalMl={goalMl}
+            onAdd={() => addWater(200)}
           />
+        </View>
+
+        <View style={[styles.section, styles.paddedBlock]}>
+          <Text style={styles.sectionTitle}>Próximo remédio</Text>
+          {nextMedicine ? (
+            <MedicineItem medicine={nextMedicine} onMarkTaken={markTaken} />
+          ) : (
+            <EmptyState
+              title="Tudo certo por hoje"
+              message="Nenhum remédio pendente."
+              icon="pill"
+            />
+          )}
         </View>
 
         <InfoNote
@@ -55,10 +57,12 @@ const styles = StyleSheet.create({
     backgroundColor: colors.background,
   },
   content: {
-    paddingHorizontal: spacing.xl,
     paddingTop: spacing.lg,
     paddingBottom: spacing.xl,
     gap: spacing.lg,
+  },
+  paddedBlock: {
+    paddingHorizontal: spacing.xl,
   },
   section: {
     gap: 10,

@@ -1,20 +1,16 @@
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import EmptyState from '../../components/EmptyState';
 import PrimaryButton from '../../components/PrimaryButton';
 import ScreenHeader from '../../components/ScreenHeader';
 import WaterLogItem from '../../components/WaterLogItem';
+import { useApp } from '../../state/AppProvider';
 import { colors, spacing, typography } from '../../theme';
-import type { WaterLog } from '../../types';
-
-// Dados fixos da Rodada R0 (serão substituídos pelo AppProvider na R2)
-const FIXED_WATER_LOGS: WaterLog[] = [
-  { id: 'w1', volumeMl: 500, time: '12:00' },
-  { id: 'w2', volumeMl: 200, time: '11:00' },
-  { id: 'w3', volumeMl: 300, time: '09:00' },
-  { id: 'w4', volumeMl: 200, time: '07:00' },
-];
+import { formatMl } from '../../utils/format';
 
 export default function AguaScreen() {
+  const { totalMl, goalMl, percent, sortedWater, addWater } = useApp();
+
   return (
     <SafeAreaView edges={['top']} style={styles.safeArea}>
       <ScrollView
@@ -23,13 +19,13 @@ export default function AguaScreen() {
       >
         <ScreenHeader title="Água" subtitle="Sua hidratação, no seu ritmo." />
 
-        <View style={styles.summary}>
-          <Text style={styles.summaryValue}>1.200 ml</Text>
-          <Text style={styles.summaryGoal}>de 2.000 ml</Text>
-          <Text style={styles.summaryPercent}>60% da meta</Text>
+        <View style={[styles.summary, styles.paddedBlock]}>
+          <Text style={styles.summaryValue}>{`${formatMl(totalMl)} ml`}</Text>
+          <Text style={styles.summaryGoal}>{`de ${formatMl(goalMl)} ml`}</Text>
+          <Text style={styles.summaryPercent}>{`${percent}% da meta`}</Text>
         </View>
 
-        <View style={styles.section}>
+        <View style={[styles.section, styles.paddedBlock]}>
           <Text style={styles.sectionTitle}>Registrar água</Text>
           <View style={styles.shortcutsRow}>
             <PrimaryButton
@@ -37,42 +33,50 @@ export default function AguaScreen() {
               variant="softBlue"
               size="sm"
               style={styles.shortcutButton}
-              onPress={() => console.log('Adicionar 200 ml')}
+              onPress={() => addWater(200)}
             />
             <PrimaryButton
               label="+300 ml"
               variant="softBlue"
               size="sm"
               style={styles.shortcutButton}
-              onPress={() => console.log('Adicionar 300 ml')}
+              onPress={() => addWater(300)}
             />
             <PrimaryButton
               label="+500 ml"
               variant="softBlue"
               size="sm"
               style={styles.shortcutButton}
-              onPress={() => console.log('Adicionar 500 ml')}
+              onPress={() => addWater(500)}
             />
           </View>
         </View>
 
-        <View style={styles.section}>
+        <View style={[styles.section, styles.paddedBlock]}>
           <View style={styles.historyHeader}>
             <Text style={styles.sectionTitle}>Histórico de hoje</Text>
             <Text style={styles.historyCount}>
-              {`${FIXED_WATER_LOGS.length} registros`}
+              {`${sortedWater.length} ${sortedWater.length === 1 ? 'registro' : 'registros'}`}
             </Text>
           </View>
 
-          <View style={styles.list}>
-            {FIXED_WATER_LOGS.map((log) => (
-              <WaterLogItem
-                key={log.id}
-                volumeMl={log.volumeMl}
-                time={log.time}
-              />
-            ))}
-          </View>
+          {sortedWater.length === 0 ? (
+            <EmptyState
+              title="Nenhum registro ainda"
+              message="Toque em +200 ml para começar."
+              icon="water"
+            />
+          ) : (
+            <View style={styles.list}>
+              {sortedWater.map((log) => (
+                <WaterLogItem
+                  key={log.id}
+                  volumeMl={log.volumeMl}
+                  time={log.time}
+                />
+              ))}
+            </View>
+          )}
         </View>
       </ScrollView>
     </SafeAreaView>
@@ -85,10 +89,12 @@ const styles = StyleSheet.create({
     backgroundColor: colors.background,
   },
   content: {
-    paddingHorizontal: spacing.xl,
     paddingTop: spacing.lg,
     paddingBottom: spacing.xl,
     gap: spacing.lg,
+  },
+  paddedBlock: {
+    paddingHorizontal: spacing.xl,
   },
   summary: {
     alignItems: 'center',

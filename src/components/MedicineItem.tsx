@@ -1,62 +1,94 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { colors, radius, spacing, typography } from '../theme';
+import { StyleSheet, Text, View } from 'react-native';
+import { colors, radius, typography } from '../theme';
 import type { Medicine } from '../types';
+import AppIcon from './AppIcon';
+import PrimaryButton from './PrimaryButton';
+import StatusBadge from './StatusBadge';
 
 type MedicineItemProps = {
   medicine: Medicine;
   onMarkTaken: (id: string) => void;
 };
 
-// STUB: será implementado pelo Luis na Rodada R2
 export default function MedicineItem({ medicine, onMarkTaken }: MedicineItemProps) {
-  const statusLabel = medicine.taken ? 'tomado' : 'pendente';
+  const statusText = medicine.taken ? 'tomado' : 'pendente';
+  const summaryLabel = `${medicine.name}, ${medicine.dose}, ${medicine.quantity}, ${medicine.time}, ${statusText}`;
 
   return (
-    <View style={styles.container}>
-      <Text style={styles.text}>
-        {`TODO MedicineItem ${medicine.name} · ${medicine.dose} · ${medicine.quantity} · ${medicine.time} (${statusLabel})`}
-      </Text>
+    <View
+      style={[styles.card, medicine.taken && styles.cardTaken]}
+      accessibilityLabel={summaryLabel}
+    >
+      <View style={styles.infoRow} accessible accessibilityLabel={summaryLabel}>
+        <View style={styles.symbol}>
+          <AppIcon name="pill" size={20} color={colors.green} />
+        </View>
+
+        <View style={styles.details}>
+          <Text style={styles.name}>{medicine.name}</Text>
+          <Text style={styles.dose}>{`${medicine.dose} · ${medicine.quantity}`}</Text>
+          <Text style={styles.time}>{medicine.time}</Text>
+        </View>
+
+        <StatusBadge status={medicine.taken ? 'taken' : 'pending'} />
+      </View>
+
       {!medicine.taken && (
-        <Pressable
+        <PrimaryButton
+          label="Marcar como tomado"
+          icon="check"
+          variant="green"
+          size="sm"
           onPress={() => onMarkTaken(medicine.id)}
-          accessibilityRole="button"
-          accessibilityLabel={`Marcar ${medicine.name} como tomado`}
-          style={styles.button}
-        >
-          <Text style={styles.buttonText}>Marcar como tomado (stub)</Text>
-        </Pressable>
+        />
       )}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    backgroundColor: colors.badgeNeutralBg,
+  card: {
+    backgroundColor: colors.white,
     borderWidth: 1,
     borderColor: colors.border,
     borderRadius: radius.card,
-    padding: spacing.md,
-    gap: spacing.sm,
+    paddingHorizontal: 14,
+    paddingVertical: 12,
+    gap: 10,
   },
-  text: {
+  cardTaken: {
+    backgroundColor: colors.greenSurface,
+  },
+  infoRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 10,
+  },
+  symbol: {
+    width: 34,
+    height: 34,
+    borderRadius: radius.symbolLg,
+    backgroundColor: colors.greenLight,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  details: {
+    flex: 1,
+    gap: 2,
+  },
+  name: {
+    fontFamily: typography.semibold,
+    fontSize: 15,
+    color: colors.textPrimary,
+  },
+  dose: {
     fontFamily: typography.regular,
-    fontSize: 13,
+    fontSize: 12,
     color: colors.textSecondary,
   },
-  button: {
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: radius.button,
-    minHeight: 40,
-    justifyContent: 'center',
-    alignItems: 'center',
-    paddingHorizontal: spacing.md,
-  },
-  buttonText: {
+  time: {
     fontFamily: typography.medium,
-    fontSize: 13,
-    color: colors.textPrimary,
+    fontSize: 12,
+    color: colors.green,
   },
 });
