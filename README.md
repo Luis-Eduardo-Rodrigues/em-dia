@@ -1,56 +1,148 @@
-# Welcome to your Expo app 👋
+# EmDia
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+> Um cuidado de cada vez.
 
-## Get started
+O **EmDia** é um aplicativo de autocuidado feito em React Native com Expo. Ele permite registrar o consumo de água e os remédios do dia.
 
-1. Install dependencies
+O app **não recomenda remédios, doses nem metas**. Ele apenas registra o que a pessoa informa. Todos os dados usados no protótipo são fictícios.
+
+## Funcionalidades por tela
+
+### Início
+
+- Exibe o cabeçalho com o nome do app, a data, a saudação e o lema.
+- Mostra o cartão **Água de hoje**, com o total consumido, a meta, o progresso e o botão para registrar água.
+- Exibe a seção **Próximo remédio** com o próximo item pendente por horário.
+- Se não houver remédio pendente, mostra uma mensagem de vazio.
+- Apresenta uma nota de rodapé com a mensagem:  
+  **"Metas e horários informados por você. Seus registros, todos em um só lugar."**
+
+### Água
+
+- Exibe o cabeçalho **Água** e o subtítulo **"Sua hidratação, no seu ritmo."**
+- Mostra o total do dia, a meta e o percentual alcançado.
+- Permite registrar água por meio dos atalhos **+200 ml**, **+300 ml** e **+500 ml**.
+- Exibe a seção **Histórico de hoje**, com a quantidade de registros.
+- Lista os registros do mais recente para o mais antigo, mostrando volume e horário.
+
+### Remédios
+
+- Exibe o cabeçalho **Remédios** e o resumo **"Hoje · 1 de 3 tomados"**.
+- Lista os remédios ordenados por horário.
+- Permite marcar um remédio pendente como tomado.
+- Mantém os remédios tomados com a etiqueta **Tomado** e sem botão de marcação.
+- Oferece o botão **Adicionar remédio**, que abre o cadastro.
+- Mostra o aviso:  
+  **"Dados fictícios. O EmDia não recomenda remédios ou doses; apenas registra o que você informa."**
+
+### Cadastro de remédio
+
+- Abre como modal.
+- Possui os campos **Nome**, **Dose**, **Quantidade** e **Horário**.
+- O botão **Salvar remédio** cadastra o item informado.
+- Usa o mesmo estilo visual das demais telas.
+
+## Tecnologias
+
+- React Native com Expo — SDK 58
+- TypeScript
+- Expo Router
+- lucide-react-native
+- AsyncStorage
+
+## Como executar
+
+### Pré-requisitos
+
+- Node.js LTS instalado
+- Git instalado
+- VS Code instalado
+- Expo Go instalado no celular
+- Computador e celular conectados na mesma rede Wi-Fi
+
+### Passo a passo
+
+1. Clone o projeto:
+
+   ```bash
+   git clone https://github.com/Luis-Eduardo-Rodrigues/em-dia.git
+   ```
+
+2. Entre na pasta do projeto:
+
+   ```bash
+   cd em-dia
+   ```
+
+3. Instale as dependências:
 
    ```bash
    npm install
    ```
 
-2. Start the app
+4. Inicie o aplicativo:
 
    ```bash
    npx expo start
    ```
 
-In the output, you'll find options to open the app in a
+5. Abra o Expo Go no celular e leia o QR code mostrado no terminal.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+Se o celular não conseguir conectar, execute:
 
 ```bash
-npm run reset-project
+npx expo start --tunnel
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+Depois, leia novamente o QR code com o Expo Go.
 
-### Other setup steps
+## Estrutura de pastas
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+```text
+src/app/_layout.tsx
+src/app/(tabs)/_layout.tsx
+src/app/(tabs)/index.tsx
+src/app/(tabs)/agua.tsx
+src/app/(tabs)/remedios.tsx
+src/app/novo-remedio.tsx
 
-## Learn more
+src/components/AppIcon.tsx
+src/components/PrimaryButton.tsx
+src/components/StatusBadge.tsx
+src/components/WaterCard.tsx
+src/components/MedicineItem.tsx
+src/components/WaterLogItem.tsx
+src/components/ScreenHeader.tsx
+src/components/HomeHeader.tsx
+src/components/InfoNote.tsx
+src/components/TextField.tsx
+src/components/EmptyState.tsx
+src/components/BottomTabBar.tsx
 
-To learn more about developing your project with Expo, look at the following resources:
+src/state/AppProvider.tsx
+src/state/storage.ts
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+src/theme/index.ts
+src/types.ts
+src/utils/format.ts
+src/data/seed.ts
+```
 
-## Join the community
+## Integrantes e contribuições
 
-Join our community of developers creating universal apps.
+- **Luís** — base do projeto, estado, persistência, telas, cartão de água, item de remédio e cadastro.
+- **Maria** — `PrimaryButton` e `StatusBadge`.
+- **Keven** — `format.ts`, `seed.ts` e `WaterLogItem`.
+- **Edmar** — `ScreenHeader`, `HomeHeader`, `InfoNote` e `TextField`.
+- **Antonio** — README, `EmptyState`, testes, capturas e vídeo.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Entregáveis
+
+- Capturas das telas: `docs/capturas/` — **em breve**
+- Vídeo de demonstração: **Link ou arquivo em breve**
+
+## Contexto acadêmico
+
+- Curso: Análise e Desenvolvimento de Sistemas (ADS)
+- Disciplina: Webmobile
+- Professor: Esp. Wellington Menezes
