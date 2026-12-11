@@ -138,8 +138,8 @@ src/data/seed.ts
 
 ## Entregáveis
 
-- Capturas das telas: `docs/capturas/` — **em breve**
-- Vídeo de demonstração: **Link ou arquivo em breve**
+- Capturas das telas: `docs/`
+- Vídeo de demonstração: `docs/`
 
 ## Contexto acadêmico
 
